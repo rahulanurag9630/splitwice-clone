@@ -1,0 +1,166 @@
+{
+  "info": {
+    "name": "Splitwice API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "user_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/user", "host": ["{{base_url}}"], "path": ["user"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Anurag Singh\",\n  \"email\": \"anurag@example.com\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{base_url}}/login", "host": ["{{base_url}}"], "path": ["login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"anurag@example.com\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-user-id", "value": "{{user_id}}" }
+            ],
+            "url": { "raw": "{{base_url}}/user/1", "host": ["{{base_url}}"], "path": ["user", "1"] }
+          }
+        },
+        {
+          "name": "Update User (email + currency)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-user-id", "value": "{{user_id}}" }
+            ],
+            "url": { "raw": "{{base_url}}/user", "host": ["{{base_url}}"], "path": ["user"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newemail@example.com\",\n  \"currency\": \"USD\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "x-user-id", "value": "{{user_id}}" }
+            ],
+            "url": { "raw": "{{base_url}}/user", "host": ["{{base_url}}"], "path": ["user"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Expenses",
+      "item": [
+        {
+          "name": "Add Expense",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-user-id", "value": "{{user_id}}" }
+            ],
+            "url": { "raw": "{{base_url}}/expense", "host": ["{{base_url}}"], "path": ["expense"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dinner at Taj\",\n  \"value\": 900,\n  \"currency\": \"INR\",\n  \"date\": \"2026-05-02\",\n  \"members\": [{\"userId\": 1}, {\"userId\": 2}, {\"userId\": 3}]\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All My Expenses",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-user-id", "value": "{{user_id}}" }
+            ],
+            "url": { "raw": "{{base_url}}/expenses", "host": ["{{base_url}}"], "path": ["expenses"] }
+          }
+        },
+        {
+          "name": "Get Single Expense",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-user-id", "value": "{{user_id}}" }
+            ],
+            "url": { "raw": "{{base_url}}/expense/1", "host": ["{{base_url}}"], "path": ["expense", "1"] }
+          }
+        },
+        {
+          "name": "Update Expense",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-user-id", "value": "{{user_id}}" }
+            ],
+            "url": { "raw": "{{base_url}}/expense/1", "host": ["{{base_url}}"], "path": ["expense", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dinner at Taj (updated)\",\n  \"value\": 1200,\n  \"currency\": \"INR\",\n  \"date\": \"2026-05-02\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Expense",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "x-user-id", "value": "{{user_id}}" }
+            ],
+            "url": { "raw": "{{base_url}}/expense/1", "host": ["{{base_url}}"], "path": ["expense", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Balances",
+      "item": [
+        {
+          "name": "Get My Balances",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "x-user-id", "value": "{{user_id}}" }
+            ],
+            "url": { "raw": "{{base_url}}/balances", "host": ["{{base_url}}"], "path": ["balances"] }
+          }
+        }
+      ]
+    }
+  ]
+}
